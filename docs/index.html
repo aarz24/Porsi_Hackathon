@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C9351F">
+  <meta name="description" content="Plan and stress-test a volunteer food rescue shift. A bilingual, local dispatch simulator in Jakarta.">
+  <title>Porsi · Food rescue dispatch</title>
+  <link rel="icon" type="image/jpeg" href="./porsi.jpg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="./inbox.css">
+  <link rel="stylesheet" href="./lab.css">
+  <link rel="stylesheet" href="./delay-plot.css">
+  <link rel="stylesheet" href="./insights.css">
+  <link rel="stylesheet" href="./compare.css">
+  <link rel="stylesheet" href="./review.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <div id="shell"></div>
+  <div id="workspace">
+    <header id="toolbar"></header>
+    <main id="main" tabindex="-1">
+      <div id="heading"></div>
+      <div id="db-alert" role="alert" hidden></div>
+      <div id="db-saving" role="status" hidden></div>
+      <div id="warning" role="alert"></div>
+      <div id="notice" role="status"></div>
+      <div id="content"><noscript>Enable JavaScript to run Porsi.</noscript></div>
+      <footer id="foot"></footer>
+    </main>
+  </div>
+  <dialog id="panel" aria-labelledby="dialog-title"></dialog>
+  <dialog id="route-dialog" aria-labelledby="route-title"></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

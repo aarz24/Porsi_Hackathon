@@ -1,0 +1,136 @@
+/* Printed sheets shared by the five workspaces beyond Dispatch. */
+#heading:not(.visually-hidden){align-items:flex-end;gap:10px 24px;margin:5px 0 27px}
+#heading #title{font:950 clamp(42px,4.6vw,67px)/1.04 "DM Sans",sans-serif;letter-spacing:-.06em;overflow-wrap:anywhere}
+#heading p{max-width:340px;font-size:15px;font-weight:500;line-height:1.46;text-wrap:pretty;margin-bottom:3px}
+.paper-sheet{min-width:0;position:relative;background:var(--stock);border:0;border-top:4px solid var(--ink);border-radius:0;padding:var(--pad)}
+.paper-tear{--slip:var(--stock);margin-bottom:6px}
+.kicker{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.045em}
+
+/* Shift roster. The entire line opens its editor, including standby and inactive entries. */
+.rosters,.travel-pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.roster{padding-block:0 6px}
+.roster header,.journal-body header,.journal-head,.journal-actions,.travel header{
+  display:flex;align-items:center;justify-content:space-between;gap:8px 15px;flex-wrap:wrap
+}
+.roster header{padding:16px 0;border-bottom:1px solid var(--ink)}
+.roster h2,.travel h2,.journal-body h3{font:880 clamp(23px,2.05vw,32px)/1.1 "DM Sans",sans-serif;letter-spacing:-.045em}
+.roster .kicker,.journal-stub .kicker{color:var(--brand)}
+.roster-row{
+  display:flex;justify-content:flex-start;gap:12px;width:100%;padding:13px 0;min-height:74px;
+  background:transparent;border:0;border-radius:0;text-align:left
+}
+.roster-row+.roster-row{border-top:1px dashed #c7a47c}
+.roster-row:hover:enabled{background:var(--faint);border-color:#c7a47c;box-shadow:-7px 0 var(--faint),7px 0 var(--faint)}
+.roster-name{flex:1;min-width:0}
+.roster-name b{display:block;font-size:17px;letter-spacing:-.025em;overflow-wrap:anywhere;font-weight:780}
+.roster-name small{display:block;margin-top:3px;font-weight:500}
+.roster-qty{white-space:nowrap;font-weight:700}
+.roster-row>.icon{color:var(--brand);width:16px;height:16px}
+.roster-off{color:var(--muted)}
+.roster-off .avatar{filter:grayscale(1)}
+.roster-off small{font-weight:700;color:var(--brand)}
+.roster-off .roster-qty{text-decoration:line-through}
+.travel{border-top:2px solid var(--ink);padding:19px 0 0}
+.travel header{justify-content:start;margin-bottom:18px;gap:9px 18px}
+.travel header p{margin:0}
+.travel header .travel-key{display:flex;align-items:center;gap:9px;margin-left:auto;font-weight:650}
+.travel-key:before{content:"";flex:none;width:17px;height:13px;background:var(--gold);transform:rotate(-4deg);border-bottom:2px solid var(--ink)}
+.travel-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.travel-times{table-layout:fixed;background:var(--stock)}
+.travel-times caption{text-align:left;font-size:17px;letter-spacing:-.025em;font-weight:780;background:var(--ink);color:var(--stock);padding:10px 14px}
+.travel-times :is(td,th){text-align:center;overflow-wrap:anywhere;padding:8px 5px}
+.travel-times th:first-child{width:23%;text-align:left;padding-left:14px}
+.travel-times th{font-size:13px;background:var(--faint);line-height:1.25}
+.travel-times thead th{height:51px}
+.travel-times thead th:first-child{font-weight:500;color:var(--muted)}
+.travel-times td{padding:0;height:46px}
+.travel-times tbody tr:hover>*{background:var(--faint)}
+button.trip-time{padding:5px;min-height:40px;min-width:42px;border:0;border-radius:0;position:relative;isolation:isolate;background:none;font-weight:850;text-decoration:underline;text-underline-offset:3px}
+.trip-time:before{content:"";position:absolute;inset:6px 2px;background:var(--gold);transform:rotate(-3deg);z-index:-1}
+button.trip-time:hover:enabled,button.trip-time:focus-visible{background:transparent;color:white}
+.trip-time:is(:hover,:focus-visible):before{background:var(--brand)}
+
+/* A run keeps its totals on the detachable stub. */
+.journal-head{border-top:1px solid var(--ink);padding-top:14px}
+.journal-actions{gap:9px;justify-content:flex-start}
+.journal-entry{display:grid;grid-template-columns:clamp(215px,23%,310px) minmax(0,1fr);padding:0}
+.journal-entry.is-current{border-color:var(--brand)}
+.journal-stub,.journal-body{padding:var(--pad)}
+.journal-stub{border-right:1px dashed #b28b6e}
+.journal-stub .kicker{display:flex;align-items:center;gap:12px;font-size:15px}
+.journal-stub .kicker span{font-size:12px;letter-spacing:.06em;color:var(--muted);padding:3px 0}
+.is-current .journal-stub .kicker span{border:3px double;padding:0 7px;color:var(--brand);transform:rotate(-3deg)}
+.journal-total{font-weight:650;font-size:16px;letter-spacing:-.03em;margin:18px 0 5px}
+.journal-total strong{font-size:clamp(36px,3.55vw,51px);letter-spacing:-.055em;line-height:1;font-weight:950}
+.journal-stub small{display:block;margin-top:7px}
+.journal-delta{font-weight:760;text-decoration:underline 4px var(--gold);text-underline-offset:2px}
+.journal-body{min-width:0}
+.journal-body header{margin-bottom:14px}
+.journal-body .kicker{color:var(--muted)}
+.journal-body>p:not(.journal-verified){font-size:15px}
+.journal-why{max-width:78ch}
+.journal-verified{display:flex;align-items:center;gap:8px;color:var(--muted);margin:15px 0 0;font-size:13px}
+.journal-verified .icon{width:17px;height:17px;color:var(--brand)}
+.journal-changes{margin-top:16px;font-size:14px}
+.journal-changes>div{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:6px 14px;align-items:baseline;padding:9px 0;border-bottom:1px dashed #c7a47c}
+.journal-changes .kicker{border-bottom:1px solid var(--ink)}
+.journal-changes small{display:block;margin-top:3px}
+.journal-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.journal-checks[open]{width:100%}
+.journal-checks summary{padding:10px 0}
+.journal-checks ul{max-height:240px;overflow:auto;padding-left:22px;font-size:13px}
+.journal-checks li{margin:6px 0}
+.journal-footer button{margin-left:auto}
+@media(min-width:761px) and (max-width:1099px){
+  .roster{padding-inline:14px}
+  .roster header{align-items:flex-start;flex-direction:column;gap:6px;padding:13px 0}
+  .roster-row{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;min-height:99px;padding-block:10px}
+  .roster-row .avatar{grid-row:1/3;width:33px;height:33px}
+  .roster-name,.roster-qty{grid-column:2}
+  .roster-name b{font-size:16px}
+  .roster-row .icon{grid-column:3;grid-row:1/3}
+  .roster-qty,.roster-name small{font-size:12px}
+  .travel header .travel-key{margin-left:0}
+}
+@media(max-width:960px){
+  .travel-pair{grid-template-columns:minmax(0,1fr)}
+  .journal-entry{grid-template-columns:1fr}
+  .journal-stub{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;border:0;border-bottom:1px dashed #b28b6e}
+  .journal-total,.journal-stub small{margin:0}
+  .journal-total strong{font-size:32px}
+}
+@media(max-width:760px){
+  #heading:not(.visually-hidden){margin:0 0 17px;align-items:flex-start;flex-direction:column;gap:7px}
+  #heading p{max-width:440px;font-size:14px;margin:0}
+  .rosters{grid-template-columns:minmax(0,1fr)}
+  .roster-row{min-height:68px;padding:10px 0;gap:9px}
+  .roster header{padding:13px 0}
+  .roster-name b{font-size:16px}
+  .travel header{display:grid;gap:6px}
+  .travel header .travel-key{margin-left:0}
+  .journal-head{gap:12px}
+  .journal-actions button{padding:9px 11px;font-size:13px;gap:7px}
+  .journal-stub{display:grid;grid-template-columns:auto 1fr;gap:10px 14px}
+  .journal-stub .kicker,.journal-stub small{grid-column:1/-1}
+  .journal-total{font-size:14px}
+  .journal-stub small{font-size:12px}
+  .journal-delta{font-size:13px}
+  .journal-changes>div{grid-template-columns:1fr 1fr;gap:7px 12px}
+  .journal-changes .kicker span:first-child{display:none}
+  .journal-changes b{grid-column:1/-1}
+  .journal-changes small{font-size:12px}
+  .journal-footer{gap:4px}
+  .journal-footer button{padding:9px 11px;gap:5px}
+}
+@media(max-width:480px){
+  .travel-times th{font-size:12px;padding-inline:2px}
+  .travel-times th:first-child{padding-left:6px;width:24%}
+  .travel-times caption{font-size:16px;padding-inline:10px}
+  .journal-footer button{width:100%}
+  .journal-verified{align-items:flex-start}
+}
+@media(max-width:359px){
+  .travel-times th{font-size:11px}
+  .roster-row .avatar{width:31px;height:31px}
+  .roster-qty{font-size:13px}
+}

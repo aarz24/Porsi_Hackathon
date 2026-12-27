@@ -1,0 +1,43 @@
+/* Keep the two results aligned to the same pickup, even when one route is missing. */
+.compare-plans{container-type:inline-size}
+.compare-intro{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:20px}
+.compare-intro p{max-width:49%;margin:0;color:var(--muted);font-size:13px}
+.compare-headline{display:block;font:920 clamp(24px,4.4cqi,37px)/1.1 "DM Sans",sans-serif;letter-spacing:-.05em;text-wrap:balance}
+.compare-headline span{background:linear-gradient(transparent 64%,var(--gold) 64% 90%,transparent 90%);white-space:nowrap}
+.compare-plans table{table-layout:fixed;border-block:3px solid var(--ink)}
+.compare-plans :is(th,td){
+  padding:12px 14px;text-align:left;vertical-align:top;line-height:1.35;overflow-wrap:anywhere;
+  border-bottom:1px dashed #bd9a75;background:transparent
+}
+.compare-plans :is(th,td)+*{border-left:1px dashed #bd9a75}
+.compare-plans thead th{background:var(--paper);vertical-align:bottom;border-bottom:1px solid var(--ink)}
+.compare-plans thead th:first-child{width:27%}
+.compare-plans thead th:nth-child(2){background:var(--ink);color:var(--stock)}
+.compare-plans thead th:nth-child(2) small{color:var(--paper)}
+.compare-plans strong,.compare-plans small,.compare-plans td span{display:block}
+.compare-plans strong{font-size:clamp(16px,2.8cqi,23px);line-height:1.18;letter-spacing:-.045em;font-weight:900;margin:4px 0}
+.compare-plans small{margin-top:3px;line-height:1.4}
+.compare-pickup th{font-size:16px;letter-spacing:-.025em;font-weight:800}
+.compare-pickup th small{letter-spacing:0}
+.compare-pickup td:nth-child(2){background:var(--faint)}
+.compare-pickup td b{font-size:16px;font-weight:850;letter-spacing:-.03em}
+.compare-delta,.compare-missing{font-size:13px;font-weight:750;color:var(--brand);letter-spacing:0;margin-top:4px}
+.compare-delta{display:inline-block;border-bottom:3px solid var(--gold);line-height:1.2}
+.compare-recovery{margin-top:15px;font-weight:550}
+@container (max-width:620px){
+  .compare-intro{display:block;margin-bottom:13px}
+  .compare-intro p{max-width:none;margin-top:6px}
+  .compare-plans :is(table,thead,tbody){display:block}
+  .compare-plans tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .compare-plans :is(th,td){padding:8px;font-size:13px}
+  .compare-plans small,.compare-delta,.compare-missing{font-size:12px}
+  .compare-plans th:first-child,.compare-plans thead th:first-child{
+    grid-column:1/-1;width:auto;display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;
+    padding:10px 0 6px;background:none;border:0
+  }
+  .compare-plans th:first-child small,.compare-delta{margin:0}
+  .compare-plans tr>:nth-child(2){border-left:0}
+  .compare-plans .compare-pickup th{font-size:15px}
+  .compare-plans td b{font-size:14px}
+  .compare-recovery{font-size:13px}
+}

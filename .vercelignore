@@ -1,0 +1,24 @@
+.env*
+.github
+.vercel
+build
+# The CLI also filters static output. Keep /data/ available for the two
+# browser modules copied from docs/data/ while excluding local shift storage.
+/data/*
+!/data/shift.js
+!/data/utterances.js
+dist
+evaluation
+node_modules
+submission
+tests
+Porsi.html
+PORSI_PLAN.md
+*.log
+*.patch
+**/*.sqlite*
+**/*.db*
+**/*.zip
+**/__pycache__
+scripts/*.py
+scripts/cloud_fixture.js

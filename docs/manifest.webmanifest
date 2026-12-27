@@ -1,0 +1,15 @@
+{
+  "name": "Porsi · Food rescue dispatch",
+  "short_name": "Porsi",
+  "description": "Plan a volunteer meal rescue shift and test disruptions before departure.",
+  "lang": "en",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#C9351F",
+  "background_color": "#FFEFC8",
+  "icons": [
+    { "src": "./porsi.jpg", "sizes": "2048x2048", "type": "image/jpeg", "purpose": "any maskable" }
+  ]
+}

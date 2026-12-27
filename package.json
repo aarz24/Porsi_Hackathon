@@ -1,0 +1,27 @@
+{
+  "name": "porsi",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Bilingual food rescue dispatch simulation for local or shared shifts",
+  "scripts": {
+    "start": "node server/start.js",
+    "backup": "node server/backup.js",
+    "test:database": "python scripts/database_browser.py",
+    "test:team": "python scripts/team_browser.py",
+    "test": "node --test",
+    "test:browser": "python scripts/browser.py",
+    "report": "node evaluation/report.js",
+    "build": "node scripts/portable.js",
+    "build:cloud": "node scripts/cloud-build.js",
+    "test:cloud": "npm run build:cloud && python scripts/cloud_browser.py",
+    "demo": "node scripts/demo.js",
+    "evaluate": "node evaluation/intake.js && node evaluation/planner.js"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  }
+}

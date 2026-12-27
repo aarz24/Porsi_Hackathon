@@ -1,0 +1,100 @@
+/* A review stays within its editing dialog. Labels refer to the two complete
+   assignments, including pickups that enter or leave this particular shift. */
+#panel:has(.plan-review,#edit-form,#review-form,.run-review,.compare-plans){
+  --sheet-edge:26px;border-radius:0;padding:var(--sheet-edge);border-top-color:var(--brand)
+}
+#panel:has(.plan-review,#edit-form,#review-form,.run-review,.compare-plans) .dialog-head h2{
+  font:900 clamp(24px,3vw,33px)/1.12 "DM Sans",sans-serif;letter-spacing:-.05em;outline:0
+}
+.dialog-head [data-action=close]{flex:none}
+.plan-review{min-width:0}
+.review-summary{padding:15px 20px;background:var(--paper);border-top:2px solid var(--ink)}
+.review-tally{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.review-tally p:not(.offer-change){font:850 clamp(28px,3vw,39px)/1.14 "DM Sans",sans-serif;letter-spacing:-.045em;margin-top:5px}
+.review-tally strong{font-weight:950;background:linear-gradient(transparent 67%,var(--gold) 67%,var(--gold) 87%,transparent 87%)}
+.review-tally p span{font-size:18px;letter-spacing:-.035em;white-space:nowrap}
+.review-tally .offer-change{font-size:14px;font-weight:650}
+.review-stamp{border:3px double currentColor;padding:4px 10px;transform:rotate(-3deg);font-weight:800}
+.review-stamp.short{color:var(--brand)}
+.review-summary dl{display:grid;grid-template-columns:1fr 1fr .85fr;gap:8px 16px;margin:13px 0 0;border-top:1px dashed #b18a62;padding-top:12px}
+.review-summary dt{color:var(--muted);font-weight:550;font-size:13px}
+.review-summary dd{font-size:15px;font-weight:730;margin:2px 0 0}
+.review-fields{list-style:none;margin:6px 0 12px;padding:0;font-size:14px}
+.review-fields li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;border-bottom:1px dashed #b9926d;padding:9px 0}
+.review-fields li span:last-child b{color:var(--brand)}
+.review-fields li span:last-child{font-variant-numeric:tabular-nums}
+.plan-review .preview-pickups{margin-top:9px}
+.plan-review .preview-pickups>div{padding-block:10px}
+.plan-review .preview-pickups>div>span:not(.muted)>b{font-size:15px}
+.plan-review .preview-pickups small{font-size:13px}
+.preview-pickups mark{background:linear-gradient(transparent 55%,#ffcf63 55% 92%,transparent 92%);padding:0;border-radius:0;color:var(--ink);font-weight:750}
+#panel .run-review>.routes{margin-block:18px}
+#panel .run-review>.routes .tablehead,#panel .run-review>.routes .route{padding-inline:8px}
+.review-recovery,.restore-note{margin:12px 0;font-size:15px;line-height:1.5}
+.review-recovery b{font-weight:800}
+#cancel-form>label{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:15px}
+#cancel-form>label select,#versus{min-width:0}
+#edit-form{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:18px 24px;align-items:start}
+.review-inputs{border-top:2px solid var(--ink);min-width:0}
+.review-inputs>label:last-child{margin-bottom:0}
+.review-inputs input,.review-inputs select{min-width:0}
+#edit-preview:not(:has(.plan-review)){padding:22px;background:var(--paper);font-weight:600;color:var(--muted)}
+#edit-preview{min-width:0}
+#edit-preview .review-summary dl{gap:10px}
+#edit-preview .review-summary dd{font-size:14px}
+#edit-form .end{grid-column:1/-1;margin-top:0}
+#review-form .review{border-radius:0;border:0;border-top:2px solid var(--ink);padding:15px 0 0}
+#review-form blockquote{border-left:3px solid var(--gold);border-radius:0}
+#review-form #preview:has(.plan-review){padding:0;background:none;border-radius:0}
+.review-breakdown{margin-top:8px}
+.review-breakdown summary,.run-review summary{padding-block:10px}
+.limit-check{padding-block:12px;border-block:1px solid var(--line)}
+#panel :is(#confirm,#edit-form,#review-form,#cancel-form,.run-review)>.end{
+  margin-top:12px;border-top:1px solid var(--ink);padding:15px 0 0
+}
+#panel .save-state:not(:empty){position:sticky;bottom:0;background:var(--gold);color:var(--ink);font-weight:750;padding:10px 14px;z-index:1}
+#panel[aria-busy] form{opacity:.64}
+.review-selector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px 18px;align-items:end}
+.review-selector p{font-size:15px;font-weight:700;padding-bottom:10px}
+.review-selector label{margin:0;min-width:0}
+#run-difference{font-size:14px;font-weight:600;color:var(--muted);margin:15px 0 9px}
+#run-difference b{color:var(--brand)}
+.run-review details{border-top:1px solid var(--line);margin-top:12px}
+.run-review details+p{margin-top:8px}
+.run-review .policies button[disabled]{border:1px solid var(--line);border-top:3px solid var(--ink)}
+.run-review .policies [aria-pressed=true][disabled]{border-top-color:var(--brand)}
+@media(max-width:760px){
+  #panel:has(.plan-review,#edit-form,#review-form,.run-review,.compare-plans){--sheet-edge:16px}
+  #edit-form,.review-selector{grid-template-columns:minmax(0,1fr);gap:12px}
+  .review-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:12px}
+  .review-inputs label{margin:0;min-width:0}
+  .review-inputs :is(label:has(select),.inline){grid-column:1/-1}
+  .review-selector p{padding-bottom:0}
+  .review-summary{padding:12px 14px}
+  .review-tally p span{font-size:16px}
+  .review-tally{gap:8px}
+  .review-stamp{font-size:11px;padding:2px 6px}
+  .review-summary dl{gap:5px 8px}
+  .review-summary dd{font-size:14px}
+  .review-fields li span:first-child{flex:1 1 135px}
+  .review-fields li span:last-child{flex:0 1 auto}
+  .plan-review .preview-pickups>div{gap:5px 10px}
+  .plan-review .preview-pickups small{font-size:12px}
+}
+@media(max-width:540px){
+  #cancel-form>label{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+  .review-summary dl{grid-template-columns:minmax(0,1fr)}
+  .review-summary dl div{display:flex;align-items:baseline;justify-content:space-between;gap:7px}
+  .review-summary dt{font-size:12px}
+  .review-summary dd{flex:none;font-size:13px;margin:0}
+  .review-fields li{display:grid}
+  .review-fields li span:last-child{font-size:13px}
+  .review-inputs label{font-size:13px;align-content:end}
+  .plan-review .preview-pickups>div>span:not(.muted)>b{font-size:14px}
+  #panel :is(#confirm,#edit-form,#review-form,#cancel-form,.run-review)>.end button{padding:9px 10px;font-size:13px}
+}
+@media(max-width:390px){
+  .review-inputs{grid-template-columns:minmax(0,1fr)}
+  .review-summary{padding-inline:10px}
+  .review-summary dl div{flex-wrap:wrap;gap:0 6px}
+}

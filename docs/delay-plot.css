@@ -1,0 +1,10 @@
+/* Keep both totals readable when the curves coincide or differ by one meal. */
+.lab-key strong{margin-left:6px;font-size:16px;font-weight:850;line-height:1.2}
+#sweep .plot-enabled{cursor:pointer;user-select:none;touch-action:manipulation}
+#sweep .plot-enabled:hover #cursor path{stroke-width:2.5}
+#sweep .plot-enabled:active #cursor circle{stroke-width:3}
+@media(max-width:370px){
+  .lab-key{column-gap:8px}
+  .lab-key b:before,.lab-key span:before{width:14px;margin-right:4px}
+  .lab-key strong{margin-left:4px;font-size:15px}
+}
